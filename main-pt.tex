@@ -1,0 +1,565 @@
+%--------------------------------------------------
+% INSTRUÇÕES / INSTRUCTIONS / INSTRUCCIONES 
+%--------------------------------------------------
+
+% Este arquivo é o template oficial da RBIE para artigos redigidos em PORTUGUÊS.
+
+% For English: use main-en.tex
+% Para español: use main-es.tex
+
+% Não troque a opção de idioma em \documentclass.
+
+%----- MOTOR DE COMPILAÇÃO
+% Recomendado: XeLaTeX ou LuaLaTeX
+% NÃO adicione \usepackage[utf8]{inputenc}: UTF-8 já é nativo no LaTeX moderno e o pacote é obsoleto neste template.
+
+%----- O QUE EDITAR NESTE PREÂMBULO
+% 1. \title / \engtitle / \thirdlangtitle -- títulos nos três idiomas
+% 2. \author{} -- nomes, ORCIDs e e-mails
+
+%----- REFERÊNCIAS
+% 1. O padrão bibliográfico APA 7ª edição já está definido no estilo 'apalike-sol.bst'; NÃO ALTERE.
+% 2. Insira as entradas bibliográficas no arquivo refs.bib 
+
+%-----  PACOTES JÁ CARREGADOS PELA CLASSE (não redeclare):
+    % algorithm, algpseudocode
+    % amsmath, amssymb
+    % babel
+    % caption
+    % cuted
+    % enumitem
+    % etoolbox
+    % fancyhdr
+    % fontawesome
+    % geometry
+    % graphicx
+    % hyperref
+    % listings
+    % microtype
+    % minted
+    % natbib
+    % tcolorbox
+    % titlesec
+    % xcolor
+%--------------------------------------------------
+
+
+
+% ---- ACESSIBILIDADE: geracao de PDF marcado (tagged PDF / PDF/UA) ----
+% Esta linha DEVE permanecer antes de \documentclass. Ela ativa a marcacao estrutural automatica exigida pelas Diretrizes de Acessibilidade para o Conteúdo da Web (WCAG) e pelas orientacoes de acessibilidade da Comissão para Inclusão, Diversidade e Equidade (CIDE) da Sociedade Brasileira de Computação (SBC): cabecalhos, listas, tabelas e ordem de leitura expostos a leitores de tela. Define ainda o idioma do PDF (/Lang) e o padrao PDF/UA-2 (ISO 14289-2), norma internacional de acessibilidade universal para arquivos PDF.
+% Requer TeX Live 2024 ou posterior (o Overleaf atual atende). Em TeX Live 2023 ou anterior as chaves 'tagging'/'pdfstandard' nao existem, e a compilacao falha: nesse caso, atualize a distribuicao. Valide o PDF final (ver Secao de figuras).
+\DocumentMetadata{
+  lang          = pt-BR,
+  pdfversion    = 2.0,
+  pdfstandard   = ua-2,
+  tagging       = off
+}
+
+\documentclass[portuguese]{rbie2026}%
+
+% Controla o comportamento e a posição das notas de rodapé
+\usepackage[bottom]{footmisc}
+
+%% O pacote tabularray é o mais moderno e abrangente disponível para construção de tabelas. Ele substitui os pacotes tabularx, multirow, multicol, colortbl, longtable
+% https://ctan.org/pkg/tabularray
+\usepackage{tabularray}
+
+% Ativa os comandos do pacote clássico 'booktabs': \toprule, \midrule, \bottomrule e \cmidrule dentro do ambiente tblr:
+\UseTblrLibrary{booktabs}
+
+% Formata números e unidades conforme o Sistema Internacional de Unidades (SI)
+\usepackage{siunitx}
+
+%% Highlight code and demos with l3regex and LPeg
+% Ativa comando \fakeverb{}, mais robusto que o comando nativo \verb||
+\usepackage{codehigh}
+
+% Formata endereços web em fonte monoespaçada
+\usepackage{url}
+
+% Evita linhas viúvas e órfãs
+% Prevent widow/club lines
+\clubpenalty  = 100000000
+\widowpenalty = 100000000
+
+
+%----- HEADER INFORMATION. DO NOT EDIT -----------
+%----- RESERVED FOR EDITORS ONLY
+\jid{RBIE}
+\jtitle{Revista Brasileira de Informática na Educação, 20XX, VV:1}
+\issn{1414-5685 (print), 2317-6121 (online)}
+\doi{10.5753/rbie.yyyy.id}
+\copyrightstatement{This work is licensed under a Creative Commons Attribution 4.0 International License}
+\jyear{20XX}
+
+\category{Artigo de Pesquisa / Research Paper / Artículo de investigación}
+    
+    % --- Alternativas:
+    % \category{Artigo estendido / Extended Paper / Artículo extendido}
+    
+    % \category{Edição Especial / Special Issue / Edición especial}
+
+% initial page number
+% \setcounter{page}{889}
+%--------------------------------------------------
+
+
+
+%----- ACESSIBILIDADE: metadados do PDF -----
+% Preencha com o titulo e as pessoas autoras em TEXTO SIMPLES (sem comandos LaTeX, sem cores, sem "--"). O leitor de tela anuncia o \pdftitle no lugar do nome do arquivo (ja habilitado por pdfdisplaydoctitle=true na classe).
+\hypersetup{pdftitle={Jogo da Lua: Desenvolvimento e Aplicação de um Jogo Digital para o Ensino de Física e Astronomia},
+            pdfauthor={Omitido para revisão}
+            }
+
+
+%----- PAPER TITLE -------------------------------
+
+% Title in Portuguese [Short title]{Long title}
+\title[Jogo da Lua: Jogo Digital para o Ensino de Física e Astronomia]{Jogo da Lua: Desenvolvimento e Aplicação de um Jogo Digital para o Ensino de Física e Astronomia}
+
+% Title in English [long title only]
+\engtitle{\textcolor{engtitle}{Jogo da Lua: Development and Application of a Digital Game for Physics and Astronomy Education}}
+
+% Title in Spanish [long title only]
+\thirdlangtitle{\textcolor{thirdlangtitle}{Jogo da Lua: Desarrollo y Aplicación de un Juego Digital para la Enseñanza de Física y Astronomía}}
+%--------------------------------------------------
+
+
+%----- AUTHOR INFORMATION ------------------------
+%----- THE ORCID IS MANDATORY FOR EACH AUTHOR IN RBIE
+
+%----- SUBMISSÃO ANÔNIMA (avaliação duplamente anônima)
+% Bloco \author{} original do modelo removido nesta versão. Na versão final (após aceite),
+% restaurar nome completo, ORCID, afiliação e e-mail de cada pessoa autora, conforme o
+% modelo oficial da RBIE (main-pt.tex original), e preencher \author[Sobrenome et al. 20XX]{...}.
+% A classe exige que \author exista; por isso ele é declarado vazio.
+\author[]{}
+%--------------------------------------------------
+
+
+
+\begin{document}
+
+%----- Elementos pré-textuais (front matter)
+
+\begin{frontmatter}
+    \maketitle
+
+    % Endereço para correspondência: omitido na versão anônima.
+    % RESTAURAR NA VERSÃO FINAL: ambiente \begin{mail}...\end{mail} com o endereço da pessoa autora para correspondência.
+
+%----- Abstract and keywords in the three languages
+    % Abstract in Portuguese
+    \begin{abstract-pt}
+        \textit{Introdução.} O ensino de Física e Astronomia na Educação Básica apresenta desafios relacionados à contextualização de conceitos científicos e à utilização de metodologias diversificadas. Nesse contexto, jogos educacionais constituem uma alternativa para organizar atividades didáticas interativas e coletivas. \textit{Métodos.} Este artigo apresenta o desenvolvimento e a aplicação do Jogo da Lua, uma aplicação web destinada a estudantes do 6º ano do Ensino Fundamental à 3ª série do Ensino Médio. O sistema utiliza uma roleta digital para selecionar seções temáticas de perguntas e respostas, incluindo questões de Verdadeiro ou Falso e rodadas bônus discursivas e gráficas. A pesquisa possui caráter descritivo e utiliza registros documentais de três aplicações realizadas em salas de aula. \textit{Resultados.} Os registros documentam três aplicações do jogo, com 100 participações registradas em turmas do Ensino Médio e do Ensino Superior, e permitem descrever a estrutura do artefato, suas mecânicas e os contextos em que foi utilizado. \textit{Discussão.} O Jogo da Lua configura-se como um recurso digital para a condução de atividades coletivas de Física e Astronomia. O trabalho não realizou avaliações de aprendizagem ou levantamentos de percepção dos estudantes, concentrando-se no desenvolvimento e no relato das aplicações da ferramenta.
+    \end{abstract-pt}
+
+    % Keywords in Portuguese
+    \begin{pchaves}
+        Informática na Educação; Ensino de Física; Astronomia; Jogos Educacionais; Recursos Digitais.
+    \end{pchaves}
+
+    % Abstract in English
+    \begin{abstract-en}
+        \textit{Introduction.} Physics and Astronomy education in basic education faces challenges related to contextualizing scientific concepts and adopting diversified teaching methodologies. In this context, educational games provide an alternative for organizing interactive and collaborative learning activities. \textit{Methods.} This paper presents the development and application of Jogo da Lua (Moon Game), a web application designed for students from the 6th grade of elementary school to the 3rd year of high school. The system uses a digital roulette to randomly select thematic question sections, including True or False questions and bonus activities involving written and graphical responses. This descriptive study uses documentary records from three applications conducted in classrooms. \textit{Results.} The records document three applications of the game, with 100 recorded participations among high school and undergraduate classes, and allow the description of the artifact's structure, mechanics, and contexts of use. \textit{Discussion.} Jogo da Lua stands as a digital resource for conducting group activities in Physics and Astronomy. The study did not include learning assessments or surveys of students' perceptions, focusing instead on the development and documentation of the application's use.
+    \end{abstract-en}
+
+    % Keywords in English
+    \begin{keywords}
+        Computers in Education; Physics Education; Astronomy; Educational Games; Digital Resources.
+    \end{keywords}
+
+    % Abstract in Spanish
+    \begin{abstract-es}
+        \textit{Introducción.} La enseñanza de Física y Astronomía en la Educación Básica presenta desafíos relacionados con la contextualización de conceptos científicos y la utilización de metodologías diversificadas. En este contexto, los juegos educativos constituyen una alternativa para organizar actividades didácticas interactivas y colectivas. \textit{Métodos.} Este artículo presenta el desarrollo y la aplicación de Jogo da Lua (Juego de la Luna), una aplicación web destinada a estudiantes desde el sexto año de la Educación Primaria hasta el tercer año de la Educación Secundaria. El sistema utiliza una ruleta digital para seleccionar secciones temáticas de preguntas y respuestas, incluyendo cuestiones de Verdadero o Falso y rondas especiales discursivas y gráficas. La investigación tiene carácter descriptivo y utiliza registros documentales de tres aplicaciones realizadas en aulas. \textit{Resultados.} Los registros documentan tres aplicaciones del juego, con 100 participaciones registradas en grupos de Educación Secundaria y de Educación Superior, y permiten describir la estructura del artefacto, sus mecánicas y los contextos de utilización. \textit{Discusión.} Jogo da Lua se configura como un recurso digital para la realización de actividades colectivas de Física y Astronomía. El estudio no incluyó evaluaciones del aprendizaje ni encuestas sobre las percepciones de los estudiantes, centrándose en el desarrollo y la documentación de las aplicaciones de la herramienta.
+    \end{abstract-es}
+
+    % Keywords in Spanish
+    \begin{pclaves}
+        Informática en la Educación; Enseñanza de la Física; Astronomía; Juegos Educativos; Recursos Digitales.
+    \end{pclaves}
+
+% EDITION DATES. DO NOT EDIT. RESERVED FOR EDITORS ONLY
+    \begin{dates}
+        {\sffamily\textbf{Received:}} DD Month YYYY \enspace\textbullet\enspace
+        {\sffamily\textbf{Accepted:}} DD Month YYYY \enspace\textbullet\enspace
+        {\sffamily\textbf{Published:}} DD Month YYYY
+    \end{dates}
+
+\end{frontmatter}
+
+%----- Fim dos elementos pré-textuais
+
+
+
+%------ Início do texto do manuscrito
+\section{Introdução}
+\label{sec:intro}
+
+O ensino de Física e Astronomia na Educação Básica desempenha um papel importante na compreensão dos fenômenos naturais e no desenvolvimento do pensamento científico. Entretanto, parte dos conteúdos dessas disciplinas envolve fenômenos que não podem ser observados diretamente no cotidiano, exigindo a utilização de representações, modelos e recursos didáticos que auxiliem sua contextualização. Nesse cenário, as tecnologias digitais podem atuar como instrumentos de apoio ao processo de ensino, oferecendo diferentes possibilidades de apresentação e interação com os conteúdos científicos.
+
+A Informática na Educação permite integrar recursos computacionais às práticas pedagógicas, utilizando aplicações, ambientes digitais e ferramentas interativas como mediadores das atividades de ensino e aprendizagem. Essa abordagem considera a tecnologia não apenas como instrumento de apresentação de informações, mas também como um recurso que pode ser incorporado à organização das atividades desenvolvidas em sala de aula \citep{Bispo2020}.
+
+Apesar da disponibilidade de diferentes recursos digitais voltados à educação, existe espaço para o desenvolvimento de ferramentas que integrem conteúdos científicos a dinâmicas coletivas, permitindo que professores e aplicadores organizem atividades com diferentes grupos de estudantes em um mesmo ambiente. Em particular, atividades de perguntas e respostas podem ser estruturadas por meio de elementos de gamificação, possibilitando a utilização de diferentes formatos de questões e formas de participação.
+
+Com base nesse contexto, este trabalho apresenta o desenvolvimento e a aplicação do \textbf{Jogo da Lua}, uma aplicação web educacional desenvolvida para apoiar atividades de ensino de Física e Astronomia. O sistema foi concebido como uma aplicação de página única (\textit{Single-Page Application}), utilizando uma roleta digital central para selecionar aleatoriamente seções temáticas de perguntas e respostas. A dinâmica contempla questões de Verdadeiro ou Falso e rodadas bônus discursivas e gráficas, permitindo a participação simultânea de até seis grupos de estudantes, sob a condução de um aplicador.
+
+O público-alvo da ferramenta compreende estudantes do 6º ano do Ensino Fundamental à 3ª série do Ensino Médio. Sua utilização foi documentada em três aplicações realizadas em salas de aula de uma instituição federal de ensino, abrangendo turmas do Ensino Médio e do Ensino Superior em Física.
+% ATENÇÃO (autoria): a identificação da instituição e do campus foi omitida para a avaliação anônima (regra da RBIE sobre local dos experimentos). Restaurar na versão final.
+
+A pesquisa é orientada pelas seguintes Questões de Pesquisa (QPs):
+
+\begin{enumerate}[label=\textbf{QP\arabic*:}, leftmargin=2.4em, itemsep=2pt]
+  \item Quais características da arquitetura e das mecânicas interativas do Jogo da Lua apoiam a condução de atividades coletivas sobre Física e Astronomia?
+
+  \item Em quais contextos educacionais o Jogo da Lua foi aplicado e qual quantitativo de participação pode ser identificado nos registros dessas aplicações?
+\end{enumerate}
+
+As principais contribuições deste trabalho incluem: (i) a apresentação do Jogo da Lua como recurso digital para atividades educacionais de Física e Astronomia; (ii) a descrição da arquitetura e das mecânicas utilizadas na organização das atividades coletivas; (iii) a documentação de três aplicações realizadas em salas de aula de uma instituição federal de ensino; e (iv) a disponibilização do código-fonte e dos materiais relacionados ao projeto em repositórios digitais.
+
+O restante deste artigo está organizado da seguinte forma: a Seção~\ref{sec:related-work} apresenta os trabalhos relacionados ao uso de jogos e recursos digitais no ensino de Ciências; a Seção~\ref{sec:methods} descreve a metodologia adotada, o desenvolvimento do artefato e os procedimentos de aplicação; a Seção~\ref{sec:analysis} apresenta e discute os resultados obtidos a partir do desenvolvimento e dos registros das atividades; a Seção~\ref{sec:limitations} apresenta as limitações da pesquisa; a Seção~\ref{sec:openscience} descreve a disponibilidade do código-fonte e dos materiais; e a Seção~\ref{sec:conclusion} apresenta as conclusões e possibilidades de trabalhos futuros.
+
+
+%------------------------------------------
+\section{Trabalhos Relacionados}
+\label{sec:related-work}
+
+O emprego de jogos e recursos tecnológicos no ensino de Ciências constitui uma abordagem investigada em diferentes contextos educacionais. No ensino de Física, essas estratégias podem ser utilizadas para organizar atividades didáticas que envolvam problemas, desafios e diferentes formas de representação dos conteúdos. A presente seção aborda trabalhos relacionados à gamificação e ao desenvolvimento de recursos lúdicos, buscando contextualizar a proposta do Jogo da Lua.
+
+\subsection{Gamificação e Estratégias Ativas no Ensino de Física}
+
+A gamificação tem sido explorada como uma possibilidade de incorporar elementos característicos dos jogos às atividades educacionais. No contexto do Ensino Médio, \citet{Silva2019} investigaram a utilização de estratégias gamificadas em aulas de Física, considerando sua aplicação como alternativa à organização convencional das atividades escolares.
+
+De maneira complementar, da Silva e Sales~\citeyearpar{daSilva2017} realizaram uma revisão panorâmica sobre o tema, discutindo sua utilização no contexto educacional e as possibilidades de incorporação de elementos de jogos às práticas pedagógicas. A revisão contribui para contextualizar a presença da gamificação na educação e a diversidade de estratégias utilizadas em diferentes propostas.
+
+\citet{Machado2023}, por sua vez, realizaram uma revisão sistemática sobre a gamificação na Educação Básica, abordando as características das propostas desenvolvidas nesse nível de ensino. Os autores ressaltam a importância da fundamentação pedagógica e do planejamento das atividades, de modo que os elementos de jogos estejam relacionados aos conteúdos e objetivos educacionais.
+
+Esses trabalhos apresentam a gamificação como um campo de investigação que envolve diferentes formas de organização das atividades escolares. Para o desenvolvimento de ferramentas educacionais, essa perspectiva destaca a necessidade de definir claramente as mecânicas utilizadas e sua relação com os conteúdos trabalhados.
+
+\subsection{Recursos Lúdicos e Tecnológicos na Educação Básica}
+
+Além das estratégias gamificadas, outros recursos lúdicos também são utilizados na organização de atividades de ensino. \citet{Cavalcante2019} abordaram a utilização de histórias em quadrinhos no ensino de cinemática, explorando uma forma alternativa de apresentação de conteúdos relacionados à Física.
+
+\citet{Amaral2019}, em sua tese, discutiu o desenvolvimento de jogos didáticos e as características necessárias para relacionar elementos de entretenimento aos conhecimentos científicos. Essa discussão ressalta a importância de considerar os objetivos educacionais durante a concepção de recursos lúdicos, evitando que a estrutura do jogo seja desenvolvida independentemente dos conteúdos que pretende abordar.
+
+No contexto digital, ferramentas educacionais podem reunir diferentes recursos em uma mesma interface, permitindo a organização de atividades que envolvam perguntas, representações visuais e participação dos estudantes. Entretanto, a concepção de uma aplicação voltada ao ambiente escolar também exige considerar como suas funcionalidades serão utilizadas pelo docente ou pelo responsável pela atividade.
+
+Dessa forma, a integração entre recursos tecnológicos e práticas pedagógicas mediadas representa uma possibilidade para estruturar atividades de ensino que utilizem diferentes formatos de interação com os conteúdos científicos.
+
+\subsection{Diferenciação da Proposta}
+
+A literatura consultada apresenta diferentes abordagens para utilização de jogos e recursos lúdicos no ensino de Ciências. Os trabalhos discutidos tratam da gamificação, de estratégias alternativas de apresentação dos conteúdos e do desenvolvimento de jogos didáticos para a Educação Básica.
+
+O Jogo da Lua diferencia-se por propor uma aplicação web organizada especificamente para atividades coletivas mediadas por um aplicador. Sua estrutura permite a participação simultânea de até seis grupos, integrando uma roleta digital para seleção aleatória de seções temáticas e atividades com diferentes formatos de resposta.
+
+A utilização de questões de Verdadeiro ou Falso, combinada com rodadas bônus discursivas e gráficas, permite organizar diferentes modalidades de atividade em um mesmo ambiente digital. Além disso, a aplicação foi concebida para ser utilizada presencialmente, mantendo o responsável pela atividade como mediador da dinâmica.
+
+Assim, a contribuição específica do Jogo da Lua está na integração de uma estrutura web centralizada com mecanismos de seleção aleatória e participação coletiva, oferecendo um recurso digital que pode ser incorporado às atividades presenciais de Física e Astronomia.
+
+
+%------------------------------------------
+\section{Metodologia}
+\label{sec:methods}
+
+\subsection{Caracterização da Pesquisa}
+
+Este trabalho caracteriza-se como uma pesquisa aplicada, de caráter descritivo, centrada no desenvolvimento de um artefato digital educacional e na documentação de suas aplicações. O objeto de estudo é o Jogo da Lua, uma aplicação web concebida para auxiliar na organização de atividades coletivas relacionadas ao ensino de Física e Astronomia.
+
+A investigação foi conduzida a partir de duas frentes complementares. A primeira compreendeu a concepção e o desenvolvimento da ferramenta, considerando sua arquitetura, interface e mecânicas de interação. A segunda consistiu no levantamento e na análise dos registros documentais referentes às aplicações realizadas em salas de aula de uma instituição federal de ensino.
+
+Foram utilizados registros descritivos das atividades, listas de presença e registros fotográficos. Esses materiais permitiram identificar as datas, os contextos de aplicação e os quantitativos de participantes documentados.
+% ATENÇÃO (consistência): esta subseção cita apenas registros descritivos, listas de presença e fotos; já a Seção 3.5 e a Seção 5 mencionam "feedbacks dos estudantes", e o resumo afirma que não houve levantamento de percepção. Alinhar antes de submeter.
+
+O estudo não possui delineamento experimental ou quase-experimental. Seu foco está na descrição do artefato e na caracterização de sua utilização em atividades educacionais presenciais.
+
+\subsection{Desenvolvimento do Artefato Digital}
+
+O Jogo da Lua foi desenvolvido como uma aplicação web interativa, utilizando a arquitetura de aplicação de página única (\textit{Single-Page Application} -- SPA). Essa organização permite concentrar as funcionalidades do jogo em uma interface principal, evitando a necessidade de navegação entre diferentes páginas para a realização das atividades.
+
+A interface possui uma roleta digital central, responsável pela seleção aleatória das seções temáticas disponíveis. Cada seção está associada a um conjunto de atividades que podem ser apresentadas durante a utilização da ferramenta.
+
+A organização do sistema considera três componentes principais: a seleção das atividades, a apresentação das perguntas e a condução das rodadas com os grupos participantes. Esses componentes foram integrados para centralizar a dinâmica em um único ambiente digital.
+
+A roleta constitui o elemento central da interface e determina qual seção temática será utilizada em cada rodada. Essa seleção aleatória organiza a sequência das atividades e permite alternar entre os conteúdos disponíveis durante a aplicação.
+
+Além das questões convencionais, a ferramenta contempla rodadas bônus discursivas e gráficas. Essas atividades apresentam formatos diferentes de resposta, permitindo que os grupos desenvolvam explicações ou representações relacionadas aos conteúdos propostos.
+
+A aplicação foi estruturada para permitir a participação simultânea de até seis grupos de estudantes. Essa característica orienta a organização das atividades e possibilita a condução de uma dinâmica coletiva por meio de uma única interface digital.
+
+\subsection{Organização das Atividades}
+
+A utilização do Jogo da Lua é realizada por meio de uma dinâmica conduzida por um aplicador. Inicialmente, os estudantes são organizados em grupos, respeitando o limite de seis equipes previsto pelo sistema.
+
+Após essa organização, a roleta digital é utilizada para selecionar uma das seções temáticas disponíveis. Uma atividade correspondente à seção selecionada é apresentada aos participantes, que devem elaborar suas respostas conforme o formato da questão.
+
+As questões de Verdadeiro ou Falso apresentam afirmações relacionadas aos conteúdos de Física e Astronomia. Nesse formato, os participantes devem analisar as informações e determinar se as afirmações estão corretas ou incorretas.
+
+As rodadas bônus apresentam atividades discursivas ou gráficas. Nessas situações, os grupos precisam elaborar respostas por escrito ou por meio de representações visuais, de acordo com a proposta apresentada.
+
+O aplicador é responsável pela condução da atividade, organização das rodadas e apresentação dos conteúdos. Sua participação também permite complementar as questões com explicações relacionadas aos conceitos abordados.
+
+Essa organização mantém a utilização do recurso digital integrada a uma atividade presencial, na qual a ferramenta funciona como suporte à apresentação das perguntas e à condução da dinâmica entre os grupos.
+
+\subsection{Contextos e Procedimentos de Aplicação}
+
+O Jogo da Lua foi aplicado em três ocasiões distintas, ao longo do ano de 2026, em uma instituição federal de ensino. As aplicações ocorreram em ambiente de sala de aula e envolveram turmas do Ensino Médio e do Ensino Superior, permitindo a utilização da ferramenta em diferentes contextos de formação acadêmica.
+
+As atividades foram conduzidas pelos integrantes responsáveis pelo projeto, com a participação dos estudantes e mediação de um aplicador. A organização das aplicações seguiu a dinâmica prevista para o sistema, utilizando a roleta digital para selecionar as seções temáticas e apresentar as atividades aos grupos participantes.
+
+Durante as aplicações, foram utilizadas as modalidades de perguntas disponíveis na ferramenta, incluindo questões de Verdadeiro ou Falso e rodadas bônus discursivas e gráficas. O aplicador ficou responsável pela condução das rodadas, organização da participação dos grupos e orientação das atividades.
+
+As três aplicações foram documentadas por meio de registros descritivos, listas de presença e registros fotográficos. Esses materiais foram utilizados para identificar os contextos de utilização da ferramenta e contabilizar as participações registradas, conforme apresentado na Seção~\ref{sec:analysis}.
+
+Dessa forma, as aplicações permitiram documentar a utilização do Jogo da Lua em atividades presenciais com estudantes de diferentes níveis de ensino, mantendo a proposta de integração entre uma ferramenta digital e a condução coletiva de atividades relacionadas à Física e à Astronomia.
+
+\subsection{Procedimentos de Análise}
+
+A análise do Jogo da Lua foi realizada a partir dos registros das aplicações documentadas ao longo de 2026 e dos feedbacks fornecidos pelos estudantes durante a utilização da ferramenta. Foram considerados aspectos relacionados ao funcionamento do sistema, à organização das atividades e à experiência dos participantes durante as dinâmicas propostas.
+
+Os registros das aplicações permitiram identificar os contextos de utilização, a quantidade de participantes e as características das atividades realizadas. Já os feedbacks dos estudantes foram considerados como elementos complementares para a análise da experiência de utilização e da eficácia do jogo enquanto recurso de apoio às atividades educacionais.
+
+A análise também considerou as funcionalidades implementadas, incluindo a roleta digital, as questões de Verdadeiro ou Falso, as rodadas bônus discursivas e gráficas e a possibilidade de participação simultânea de diferentes grupos. Esses elementos foram examinados em relação à proposta pedagógica do artefato e à sua utilização em atividades presenciais.
+
+Dessa forma, a investigação possui caráter descritivo, fundamentando-se nas aplicações realizadas e nos feedbacks dos participantes para analisar a utilização do Jogo da Lua como ferramenta de apoio ao ensino de Física e Astronomia. Não foram realizados testes específicos de aprendizagem antes ou depois das atividades, de modo que a análise da eficácia se restringe à experiência de utilização e às percepções relatadas pelos estudantes, não permitindo estabelecer conclusões sobre ganhos efetivos de aprendizagem.
+
+
+%------------------------------------------
+\section{Análise e Discussão dos Resultados}
+\label{sec:analysis}
+
+\subsection{Estrutura e Funcionalidades do Jogo da Lua}
+
+O desenvolvimento do Jogo da Lua resultou em uma aplicação web organizada em torno de uma roleta digital central, integrando diferentes modalidades de atividades em uma única interface.
+
+A ferramenta apresenta funcionalidades destinadas à seleção das seções temáticas, à apresentação das perguntas e à condução das rodadas entre os grupos participantes. A Tabela~\ref{tab:funcionalidades} sintetiza os principais elementos funcionais e suas respectivas finalidades dentro da estrutura do sistema.
+
+\begin{table*}[ht]
+    \caption{Funcionalidades do Jogo da Lua e suas finalidades. Fonte dos dados: autoria própria.}
+    \label{tab:funcionalidades}
+    \centering
+    \begin{tblr}{%
+        colspec = {X[1.1,l,m] X[2,l,m] X[2,l,m]},
+        width   = \linewidth,
+        cells   = {font=\small}
+        }
+        \toprule
+        \textbf{Funcionalidade} & \textbf{Descrição} & \textbf{Finalidade} \\
+        \midrule
+        Roleta digital
+            & Seleciona aleatoriamente as seções temáticas.
+            & Organizar a sequência das atividades. \\
+        Questões de Verdadeiro ou Falso
+            & Apresentam afirmações relacionadas aos conteúdos.
+            & Propor questões objetivas aos participantes. \\
+        Rodadas bônus discursivas
+            & Apresentam atividades que exigem respostas escritas.
+            & Permitir a elaboração de explicações. \\
+        Rodadas bônus gráficas
+            & Apresentam atividades que envolvem representações visuais.
+            & Permitir respostas por meio de desenhos ou outras representações. \\
+        Participação em grupos
+            & Permite a participação de até seis equipes.
+            & Organizar uma atividade coletiva. \\
+        Mediação por aplicador
+            & Permite a condução externa das rodadas.
+            & Integrar o sistema à atividade presencial. \\
+        \bottomrule
+    \end{tblr}
+\end{table*}
+
+A organização apresentada demonstra que o sistema reúne diferentes formatos de perguntas e respostas em uma mesma aplicação. A roleta é responsável pela seleção das seções, enquanto os formatos de atividades estabelecem como os grupos participam das rodadas.
+
+A combinação entre questões objetivas e atividades bônus permite estruturar sequências com diferentes formas de resposta. Essa característica representa uma escolha de projeto voltada à diversificação das atividades apresentadas pelo sistema.
+
+A Figura~\ref{fig:tela-inicial} apresenta a interface principal, demonstrando a organização visual do sistema e o posicionamento da roleta digital. Esse registro permite relacionar as funcionalidades descritas à implementação efetiva da aplicação.
+
+\begin{figure}[t]
+    \centering
+    % ACESSIBILIDADE: texto alternativo lido por leitores de tela (WCAG); não aparece no PDF impresso.
+    % SUBSTITUIR a imagem-modelo pela captura de tela real (PNG com no mínimo 300 dpi ou PDF) e REVISAR o texto alternativo.
+    % A captura NÃO deve exibir logotipos institucionais, nomes de usuário ou outros elementos que identifiquem a autoria.
+    \includegraphics[width=\columnwidth,
+      alt={Tela inicial do Jogo da Lua, com a roleta digital posicionada ao centro da interface, a partir da qual são selecionadas as seções temáticas de perguntas.}]{img/figura1-tela-inicial.png}
+    \caption{Tela inicial do Jogo da Lua, com destaque para a roleta digital. Fonte: captura de tela da aplicação desenvolvida pelas pessoas autoras.}
+    \label{fig:tela-inicial}
+\end{figure}
+
+A Figura~\ref{fig:verdadeiro-falso} ilustra uma questão objetiva apresentada pelo sistema, evidenciando a organização de uma rodada e a forma de apresentação das perguntas.
+
+\begin{figure}[t]
+    \centering
+    % SUBSTITUIR a imagem-modelo pela captura de tela real e REVISAR o texto alternativo (ver nota na Figura anterior).
+    \includegraphics[width=\columnwidth,
+      alt={Tela de uma questão de Verdadeiro ou Falso do Jogo da Lua, com uma afirmação sobre Física ou Astronomia a ser classificada como correta ou incorreta pelos grupos.}]{img/figura2-verdadeiro-falso.png}
+    \caption{Exemplo de questão de Verdadeiro ou Falso. Fonte: captura de tela da aplicação desenvolvida pelas pessoas autoras.}
+    \label{fig:verdadeiro-falso}
+\end{figure}
+
+A Figura~\ref{fig:bonus} apresenta uma das atividades bônus, demonstrando a utilização de um formato de resposta diferente das questões objetivas.
+
+\begin{figure}[t]
+    \centering
+    % SUBSTITUIR a imagem-modelo pela captura de tela real e REVISAR o texto alternativo (ver nota na Figura anterior).
+    \includegraphics[width=\columnwidth,
+      alt={Tela de uma rodada bônus do Jogo da Lua, com uma atividade discursiva ou gráfica em que os grupos elaboram a resposta por escrito ou por representação visual.}]{img/figura3-rodada-bonus.png}
+    \caption{Exemplo de rodada bônus discursiva ou gráfica. Fonte: captura de tela da aplicação desenvolvida pelas pessoas autoras.}
+    \label{fig:bonus}
+\end{figure}
+
+\subsection{Aplicações Documentadas}
+
+A documentação do projeto permitiu identificar três aplicações do Jogo da Lua, realizadas ao longo do ano de 2026 em uma instituição federal de ensino. As atividades ocorreram em ambiente de sala de aula e envolveram estudantes do Ensino Médio e do Ensino Superior, em diferentes contextos de formação acadêmica.
+
+As aplicações foram conduzidas pelos integrantes responsáveis pelo projeto, com a utilização da dinâmica prevista para a ferramenta. Durante as atividades, os estudantes participaram das rodadas organizadas pela roleta digital, que selecionava as seções temáticas e direcionava a apresentação das questões de Verdadeiro ou Falso e das rodadas bônus discursivas e gráficas.
+
+A análise dos registros descritivos e das listas de presença permitiu identificar um total de 100 participações nas atividades. A Tabela~\ref{tab:aplicacoes} sintetiza as informações das aplicações documentadas.
+
+\begin{table}[tb]
+    \caption{Síntese das aplicações documentadas do Jogo da Lua. Fonte dos dados: documentação das aplicações do projeto.}
+    \label{tab:aplicacoes}
+    \centering
+    \begin{tblr}{%
+        colspec = {X[1,l,m] X[1.4,l,m]},
+        width   = \linewidth,
+        cells   = {font=\small}
+        }
+        \toprule
+        \textbf{Informação} & \textbf{Descrição} \\
+        \midrule
+        Período & Ano de 2026 \\
+        Instituição & Omitido para revisão \\
+        Ambiente & Salas de aula \\
+        Público participante & Estudantes do Ensino Médio e do Ensino Superior \\
+        Número de aplicações & 3 \\
+        Participações registradas & 100 \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+Os registros demonstram que o Jogo da Lua foi utilizado em três atividades presenciais, envolvendo diferentes níveis de ensino dentro da instituição. A utilização da mesma ferramenta nesses contextos evidencia sua aplicação em atividades educacionais com públicos de diferentes etapas de formação.
+
+É importante destacar que os quantitativos apresentados representam participações registradas nas atividades, não sendo possível afirmar que correspondem a 100 indivíduos distintos, uma vez que os documentos não permitem verificar possíveis repetições de participantes entre as aplicações.
+
+\subsection{Discussão das Questões de Pesquisa}
+
+Em relação à primeira questão de pesquisa (QP1), a análise da aplicação permite identificar que o Jogo da Lua foi estruturado a partir de mecanismos destinados à organização de atividades coletivas. A roleta digital, a divisão em seções temáticas e a alternância entre diferentes formatos de perguntas constituem os principais elementos da dinâmica implementada.
+
+A possibilidade de participação simultânea de até seis grupos também representa uma característica importante da arquitetura proposta, pois permite organizar uma atividade compartilhada por diferentes equipes utilizando uma única interface. A presença de um aplicador complementa essa estrutura, permitindo que a dinâmica seja conduzida presencialmente.
+
+As rodadas bônus discursivas e gráficas ampliam os formatos de atividade disponíveis, enquanto as questões de Verdadeiro ou Falso oferecem uma estrutura objetiva para apresentação dos conteúdos. Dessa maneira, o sistema reúne diferentes formas de participação sem exigir a utilização de aplicações independentes para cada modalidade.
+
+Quanto à segunda questão de pesquisa (QP2), os registros demonstram que o jogo foi utilizado em dois contextos: estudantes do Ensino Médio e estudantes do Ensino Superior. Todas as aplicações ocorreram em salas de aula da instituição.
+
+A documentação permite identificar 100 participações a partir dos quantitativos informados nas descrições das atividades. Esses valores caracterizam o alcance documentado das aplicações, respeitando a divergência encontrada entre as fontes.
+% ATENÇÃO (consistência): a frase acima menciona uma "divergência entre as fontes" que não é descrita em nenhum outro ponto do texto. Explicar a divergência (qual, entre quais fontes) ou remover a frase.
+
+Portanto, as evidências reunidas permitem responder às questões relacionadas à organização funcional do artefato e aos contextos em que foi utilizado. A análise permanece restrita às características do sistema e aos registros das aplicações, não abrangendo avaliações específicas sobre os resultados educacionais obtidos pelos participantes.
+
+
+%------------------------------------------
+\section{Limitações da Pesquisa}
+\label{sec:limitations}
+
+A presente pesquisa apresenta limitações relacionadas principalmente ao caráter descritivo da investigação e ao contexto em que o Jogo da Lua foi desenvolvido e aplicado.
+
+A primeira limitação refere-se à quantidade e à abrangência das aplicações documentadas. Foram identificadas três utilizações da ferramenta, todas realizadas em salas de aula de uma mesma instituição federal de ensino. Embora os registros permitam descrever esses contextos, não representam necessariamente todas as possibilidades de utilização do sistema em outras instituições ou etapas da Educação Básica.
+
+Outra limitação está relacionada à diversidade do público-alvo. O jogo foi desenvolvido para atender estudantes de diferentes níveis de ensino, abrangendo o Ensino Médio e o Ensino Superior nas aplicações documentadas. Essa variedade envolve diferentes níveis de familiaridade com os conteúdos de Física e Astronomia, exigindo atenção à seleção e à adequação das atividades propostas.
+
+A mediação humana também constitui um aspecto relevante. A utilização da ferramenta depende da atuação de um aplicador para organizar os grupos, conduzir as rodadas e complementar as explicações. Dessa maneira, a experiência de utilização pode variar conforme a preparação do responsável, sua familiaridade com os conteúdos e a forma como conduz as atividades.
+
+Além disso, embora os feedbacks dos estudantes tenham sido considerados na análise da utilização do jogo, não foram aplicados instrumentos específicos para mensurar de forma sistemática a percepção dos participantes. Também não foram realizados testes de desempenho antes ou depois das atividades. Consequentemente, não é possível estabelecer conclusões definitivas sobre ganhos de aprendizagem ou mudanças na compreensão dos conteúdos abordados.
+
+Por fim, a avaliação apresentada concentra-se nas funcionalidades implementadas, nas aplicações documentadas e nos feedbacks recebidos. Aspectos adicionais, como avaliações formais de acessibilidade, usabilidade e adequação pedagógica para diferentes etapas escolares, permanecem como possibilidades de investigação futura.
+
+Essas limitações delimitam o alcance dos resultados apresentados e demonstram que as conclusões deste artigo se referem ao desenvolvimento do artefato, à documentação de suas aplicações e à experiência relatada pelos participantes, sem extrapolar as evidências disponíveis.
+
+
+%------------------------------------------
+\section{Ciência Aberta e Disponibilização de Materiais}
+\label{sec:openscience}
+
+O Jogo da Lua foi desenvolvido como um recurso digital que pode ser compartilhado e consultado por outros interessados na utilização de tecnologias educacionais para o ensino de Física e Astronomia.
+
+Com o objetivo de permitir o acesso à implementação e facilitar a consulta aos materiais relacionados ao projeto, o código-fonte foi disponibilizado em um repositório público. Para preservar o anonimato durante o processo de avaliação por pares, também foi disponibilizada uma versão anonimizada do repositório.
+
+Na versão submetida para avaliação, o acesso ao código-fonte deverá ser realizado pelo seguinte endereço:
+
+\smallskip
+\noindent\textbf{Repositório anonimizado:} \url{https://anonymous.4open.science/r/Jogo-Da-Lua-DECB/}
+\smallskip
+
+Após a conclusão do processo de avaliação e a aceitação do artigo, poderá ser utilizado o endereço do repositório público original, que será informado na versão final do manuscrito.
+% RESTAURAR NA VERSÃO FINAL: endereço do repositório público original (constante em Revista_Resumo_v1.md). Omitido aqui porque o endereço contém o nome da organização e identificaria a autoria.
+
+A disponibilização do código-fonte permite consultar a estrutura da aplicação e os elementos que compõem suas funcionalidades, possibilitando que outros interessados conheçam sua implementação e considerem adaptações para diferentes contextos educacionais.
+
+Os registros de presença utilizados na análise não são disponibilizados publicamente, pois contêm informações pessoais dos participantes. A análise apresentada utiliza apenas os quantitativos agregados, sem reproduzir nomes ou dados de identificação.
+
+
+%------------------------------------------
+\section{Conclusão e Trabalhos Futuros}
+\label{sec:conclusion}
+
+Este trabalho apresentou o desenvolvimento e a aplicação do Jogo da Lua, uma ferramenta web voltada à organização de atividades coletivas de Física e Astronomia na Educação Básica. O sistema foi concebido como uma aplicação de página única, com uma roleta digital central responsável pela seleção aleatória de seções temáticas e atividades.
+
+A implementação reúne questões de Verdadeiro ou Falso, rodadas bônus discursivas e gráficas e uma estrutura que permite a participação simultânea de até seis grupos. Esses elementos foram organizados para permitir a condução de atividades presenciais por meio de uma interface digital compartilhada e mediada por um aplicador.
+
+Em relação à primeira questão de pesquisa (QP1), identificou-se que a ferramenta reúne diferentes mecanismos de organização das atividades, integrando seleção aleatória de perguntas, modalidades distintas de resposta e participação coletiva. Essas características definem a estrutura funcional do artefato e sua proposta de utilização como recurso de apoio às atividades pedagógicas.
+
+Quanto à segunda questão de pesquisa (QP2), foram realizadas três aplicações documentadas, em salas de aula de uma instituição federal de ensino. As descrições das atividades totalizam 100 participações.
+
+Como contribuição à Informática na Educação, o trabalho apresenta um artefato digital voltado à organização de atividades coletivas, descrevendo suas funcionalidades e documentando sua utilização em diferentes contextos da mesma instituição. O compartilhamento do código-fonte também permite que outros interessados consultem a implementação e considerem a utilização ou adaptação da ferramenta.
+
+Como trabalhos futuros, pretende-se ampliar o conjunto de seções temáticas e perguntas disponíveis, contemplando novos conteúdos relacionados à Física e à Astronomia. Também se considera o aperfeiçoamento da interface e das funcionalidades de organização das atividades, mantendo a proposta de utilização coletiva e mediação presencial.
+
+Outra possibilidade consiste na ampliação das aplicações para outras instituições e etapas escolares, permitindo documentar diferentes formas de utilização da ferramenta e suas necessidades de adaptação. Essas iniciativas poderão contribuir para a evolução do sistema e para a construção de uma documentação mais abrangente sobre sua utilização em ambientes educacionais.
+
+Conclui-se que o Jogo da Lua constitui um recurso digital desenvolvido para apoiar a organização de atividades presenciais de Física e Astronomia, reunindo diferentes mecânicas de interação em uma única aplicação web. A documentação das aplicações realizadas permite apresentar sua estrutura e seus contextos de utilização, estabelecendo uma base para futuras evoluções do artefato.
+
+
+
+%------------------------------------------
+% Declarações obrigatórias e opcionais que complementam o texto
+\begin{declarations}
+
+% Agradecimentos: seção suprimida na versão anônima (o modelo da RBIE pede a supressão).
+% RESTAURAR NA VERSÃO FINAL, se houver: \begin{acknowledgements}...\end{acknowledgements}
+
+% Financiamento: suprimido na versão anônima (a menção ao edital e à instituição financiadora identificaria a autoria).
+% RESTAURAR NA VERSÃO FINAL: \begin{funding}...\end{funding} com o texto do Revista_Resumo_v1.md
+% (corrigir a concordância "foi realizada" para "foi realizado" ao restaurar).
+
+\begin{contributions}
+Concepção: [omitido para revisão]. Desenvolvimento do software: [omitido para revisão]. Metodologia: [omitido para revisão]. Investigação e registro das aplicações: [omitido para revisão]. Curadoria dos dados: [omitido para revisão]. Redação -- versão original: [omitido para revisão]. Redação -- revisão e edição: [omitido para revisão]. Todas as pessoas autoras leram e aprovaram o manuscrito final.
+% RESTAURAR NA VERSÃO FINAL: substituir cada [omitido para revisão] pelas iniciais das pessoas autoras (Taxonomia CRediT).
+\end{contributions}
+
+\begin{interests}
+As pessoas autoras declaram que não têm nenhum conflito de interesses.
+\end{interests}
+
+\begin{materials}
+O código-fonte do Jogo da Lua está disponível no repositório anonimizado durante o processo de avaliação por pares: \url{https://anonymous.4open.science/r/Jogo-Da-Lua-DECB/}. Após a aceitação do artigo, o endereço do repositório público original será informado na versão final do manuscrito.
+
+As listas nominais de presença e demais registros que contêm informações pessoais não são disponibilizados publicamente. Os resultados quantitativos apresentados no artigo foram obtidos a partir desses registros, com utilização de dados agregados.
+\end{materials}
+
+\begin{aiusagedeclaration}
+Ferramentas de inteligência artificial generativa foram utilizadas como apoio à organização, estruturação e revisão textual do manuscrito. A ferramenta ChatGPT, da OpenAI, foi empregada no auxílio à redação e à revisão de trechos do artigo, com base nas informações e nos registros fornecidos pelas pessoas autoras. Todas as informações, descrições técnicas e interpretações foram verificadas pelas pessoas autoras, que permanecem integralmente responsáveis pelo conteúdo da publicação.
+\end{aiusagedeclaration}
+
+% Informações adicionais (desejável): o modelo pede aqui a declaração de aprovação em Comitê de Ética em Pesquisa e de consentimento
+% para uso de imagem, pois o estudo envolve participantes humanos e registros fotográficos. O Revista_Resumo_v1.md não traz essa informação.
+% INCLUIR antes de submeter: \begin{furtherinformation}...\end{furtherinformation}
+
+\end{declarations}
+
+
+%%%% Estilo da bibliografia
+\bibliographystyle{apalike-sol}
+
+%%%% Base das referências bibliográficas
+\bibliography{refs}
+
+\end{document}
