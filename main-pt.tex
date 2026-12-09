@@ -215,7 +215,7 @@ A pesquisa é orientada pelas seguintes Questões de Pesquisa (QPs):
   \item Em quais contextos educacionais o Jogo da Lua foi aplicado e qual quantitativo de participação pode ser identificado nos registros dessas aplicações?
 \end{enumerate}
 
-As principais contribuições deste trabalho incluem: (i) a apresentação do Jogo da Lua como recurso digital para atividades educacionais de Física e Astronomia; (ii) a descrição da arquitetura e das mecânicas utilizadas na organização das atividades coletivas; (iii) a documentação de três aplicações realizadas em salas de aula de uma instituição federal de ensino; e (iv) a disponibilização do código-fonte e dos materiais relacionados ao projeto em repositórios digitais.
+As principais contribuições deste trabalho incluem:a apresentação do Jogo da Lua como recurso digital para atividades educacionais de Física e Astronomia; a descrição da arquitetura e das mecânicas utilizadas na organização das atividades coletivas; a documentação de três aplicações realizadas em salas de aula de uma instituição federal de ensino; e a disponibilização do código-fonte e dos materiais relacionados ao projeto em repositórios digitais.
 
 O restante deste artigo está organizado da seguinte forma: a Seção~\ref{sec:related-work} apresenta os trabalhos relacionados ao uso de jogos e recursos digitais no ensino de Ciências; a Seção~\ref{sec:methods} descreve a metodologia adotada, o desenvolvimento do artefato e os procedimentos de aplicação; a Seção~\ref{sec:analysis} apresenta e discute os resultados obtidos a partir do desenvolvimento e dos registros das atividades; a Seção~\ref{sec:limitations} apresenta as limitações da pesquisa; a Seção~\ref{sec:openscience} descreve a disponibilidade do código-fonte e dos materiais; e a Seção~\ref{sec:conclusion} apresenta as conclusões e possibilidades de trabalhos futuros.
 
@@ -240,7 +240,7 @@ Esses trabalhos apresentam a gamificação como um campo de investigação que e
 
 Além das estratégias gamificadas, outros recursos lúdicos também são utilizados na organização de atividades de ensino. \citet{Cavalcante2019} abordaram a utilização de histórias em quadrinhos no ensino de cinemática, explorando uma forma alternativa de apresentação de conteúdos relacionados à Física.
 
-\citet{Amaral2019}, em sua tese, discutiu o desenvolvimento de jogos didáticos e as características necessárias para relacionar elementos de entretenimento aos conhecimentos científicos. Essa discussão ressalta a importância de considerar os objetivos educacionais durante a concepção de recursos lúdicos, evitando que a estrutura do jogo seja desenvolvida independentemente dos conteúdos que pretende abordar.
+Segundo \citet{Amaral2019}, em sua tese, discutiu o desenvolvimento de jogos didáticos e as características necessárias para relacionar elementos de entretenimento aos conhecimentos científicos. Essa discussão ressalta a importância de considerar os objetivos educacionais durante a concepção de recursos lúdicos, evitando que a estrutura do jogo seja desenvolvida independentemente dos conteúdos que pretende abordar.
 
 No contexto digital, ferramentas educacionais podem reunir diferentes recursos em uma mesma interface, permitindo a organização de atividades que envolvam perguntas, representações visuais e participação dos estudantes. Entretanto, a concepção de uma aplicação voltada ao ambiente escolar também exige considerar como suas funcionalidades serão utilizadas pelo docente ou pelo responsável pela atividade.
 
@@ -402,9 +402,10 @@ A Figura~\ref{fig:bonus} apresenta uma das atividades bônus, demonstrando a uti
     % SUBSTITUIR a imagem-modelo pela captura de tela real e REVISAR o texto alternativo (ver nota na Figura anterior).
     \includegraphics[width=\columnwidth,
       alt={Tela de uma rodada bônus do Jogo da Lua, com uma atividade discursiva ou gráfica em que os grupos elaboram a resposta por escrito ou por representação visual.}]{img/figura3-rodada-bonus.png}
-    \caption{Exemplo de rodada bônus discursiva ou gráfica. Fonte: captura de tela da aplicação desenvolvida pelas pessoas autoras.}
+    \caption{Exemplo de resposta de uma rodada bônus discursiva ou gráfica. Fonte: captura de tela da aplicação desenvolvida pelas pessoas autoras.}
     \label{fig:bonus}
 \end{figure}
+
 
 \subsection{Aplicações Documentadas}
 
@@ -439,6 +440,119 @@ A análise dos registros descritivos e das listas de presença permitiu identifi
 Os registros demonstram que o Jogo da Lua foi utilizado em três atividades presenciais, envolvendo diferentes níveis de ensino dentro da instituição. A utilização da mesma ferramenta nesses contextos evidencia sua aplicação em atividades educacionais com públicos de diferentes etapas de formação.
 
 É importante destacar que os quantitativos apresentados representam participações registradas nas atividades, não sendo possível afirmar que correspondem a 100 indivíduos distintos, uma vez que os documentos não permitem verificar possíveis repetições de participantes entre as aplicações.
+
+\subsubsection{Conteúdo das seções e banco de questões}
+
+O banco de questões do Jogo da Lua está organizado em sete setores temáticos, identificados pelas letras A a G na roleta. Cada setor reúne dez afirmações para as rodadas de Verdadeiro ou Falso, totalizando 70 questões. Além desse conjunto, a aplicação disponibiliza quatro atividades bônus, que solicitam respostas discursivas ou uma representação gráfica. A Tabela~\ref{tab:banco-questoes} reúne os enunciados, os gabaritos e, para as afirmações falsas, as respectivas correções cadastradas. Para as atividades bônus, são apresentados os enunciados e o formato de resposta; o arquivo de dados dessas atividades não especifica gabaritos ou critérios de correção.
+
+% A tabela é extensa e é apresentada em uma coluna para permitir sua leitura e quebra automática entre páginas.
+\newif\ifJogoDaLuaTwoColumns
+\makeatletter
+\if@twocolumn
+\JogoDaLuaTwoColumnstrue
+\else
+\JogoDaLuaTwoColumnsfalse
+\fi
+\makeatother
+\clearpage
+\onecolumn
+\begin{longtblr}[
+	caption = {Setores temáticos, questões de Verdadeiro ou Falso e atividades bônus do Jogo da Lua. Fonte dos dados: Autores},
+	label = {tab:banco-questoes},
+	] {
+		colspec = {X[1.25,l,m] X[3.8,l,m] X[0.9,c,m] X[3.1,l,m]},
+		width = \linewidth,
+		rowhead = 1,
+		cells = {font=\footnotesize},
+		row{1} = {font=\small\bfseries},
+		hlines = {white},
+		vlines = {white},
+		rowsep = 3pt,
+		colsep = 4pt,
+	}
+	\toprule
+	\textbf{Setor / atividade} & \textbf{Afirmação ou enunciado} & \textbf{Gabarito / formato} & \textbf{Correção ou observação} \\
+	\midrule
+	Setor C — Geologia, Crateras \& Curiosidades & 1. A Lua possui cavernas e túneis subterrâneos formados por antigas atividades vulcânicas, conhecidos como túneis de lava. & Verdadeiro & — \\
+	Setor C — Geologia, Crateras \& Curiosidades & 2. Não há evidências de água líquida nas cavernas lunares, mas indícios de gelo de água. & Verdadeiro & — \\
+	Setor C — Geologia, Crateras \& Curiosidades & 3. A Bacia Polo Sul–Aitken é a maior cratera de impacto da Lua e do Sistema Solar, com mais de 2.500 km de diâmetro e até 10 km de profundidade, localizada no lado oculto lunar. & Verdadeiro & — \\
+	Setor C — Geologia, Crateras \& Curiosidades & 4. A Lua possui túneis de lava subterrâneos criados por fluxos de lava há bilhões de anos, porém são pequenas, com alguns metros de extensão e diâmetro. & Falso & A Lua possui túneis de lava subterrâneos criados por fluxos de lava há bilhões de anos, que podem ter vários quilômetros de extensão e centenas de metros de diâmetro podendo abrigar futuras bases humanas. \\
+	Setor C — Geologia, Crateras \& Curiosidades & 5. A luz cinérea é o brilho que ilumina a Lua devido à luz emitida por todas as lâmpadas ligadas durante a noite na Terra & Falso & A luz cinérea é um brilho tênue que ilumina a Lua devido à luz solar refletida pela Terra. Pode ser observada nos dias que precedem e sucedem a Lua Nova. \\
+	Setor C — Geologia, Crateras \& Curiosidades & 6. A NASA descobriu cavernas na Lua em 1969. & Falso & Cientistas da NASA identificaram entradas subterrâneas, essas entradas de tubos de lava (skylights) foram de fato evidenciadas a partir de 2009 (missões Kaguya/LRO) \\
+	Setor C — Geologia, Crateras \& Curiosidades & 7. Os impactos de meteoritos são os responsáveis pela formação de crateras e cavernas. & Falso & Os impactos formam crateras e montanhas, não diretamente as cavernas. \\
+	Setor C — Geologia, Crateras \& Curiosidades & 8. Não há crateras lunares com nomes de brasileiros reconhecidas oficialmente pela União Astronômica Internacional (IAU). & Falso & A IAU reconheceu crateras com nomes brasileiros, como Campos e Santos-Dumont. \\
+	Setor C — Geologia, Crateras \& Curiosidades & 9. Moonquakes são os nomes atribuidos as manchas esbranquiçadas na superfície da Lua & Falso & Tremores lunares, os moonquakes, rasos podem atingir magnitude de até 5,5 na escala Richter e podem vibrar por mais de 10 minutos \\
+	Setor C — Geologia, Crateras \& Curiosidades & 10. A cratera Tycho é a maior e mais visível da Lua, com 85 km. & Falso & A cratera Tycho não é a maior, mas uma das mais visíveis da Lua, com longos raios de material que se espalham por centenas de quilômetros. \\
+	Setor B — História \& Missões Apollo & 1. Inventores da luneta foram Hans Lippershey, Jacob Metius e, possivelmente, Sacharias Janssen (Holanda, 1608). Galileu a aprimorou, com lentes de diferentes ampliações para observações científicas(1609). & Verdadeiro & — \\
+	Setor B — História \& Missões Apollo & 2. A Apollo 11 foi a primeira missão a pousar astronautas na Lua. Já a Apollo 17 foi a última missão tripulada do programa Apollo à Lua. & Verdadeiro & — \\
+	Setor B — História \& Missões Apollo & 3. O homem pisou na Lua pela primeira vez em 20 de julho de 1969, durante uma missão Apollo 11 da NASA. & Verdadeiro & — \\
+	Setor B — História \& Missões Apollo & 4. Isaac Newton foi o primeiro a observar a Lua com um telescópio refrator. & Falso & Galileu Galilei é considerado o primeiro. \\
+	Setor B — História \& Missões Apollo & 5. A principal teoria de formação da Lua é de 1975, a qual considera que ela foi capturada pela gravidade da Terra. & Falso & A teoria envolve a colisão de Theia (tamanho de Marte) com a Terra. \\
+	Setor B — História \& Missões Apollo & 6. O telescópio foi criado por Galileu Galilei para observar somente a Lua. & Falso & O telescópio aprimorado por Galileu, que o utilizou para descobertas significativas além da Lua. \\
+	Setor B — História \& Missões Apollo & 7. Os babilônios, contemporâneos de Galileu, auxiliaram nas observações lunares feitas por ele. & Falso & Os babilônios registravam observações da Lua muito antes de Galileu. \\
+	Setor B — História \& Missões Apollo & 8. Uma pegada na Lua pode durar entre 100 e 1000 anos. & Falso & Uma pegada na Lua pode durar milhões de anos devido a ausência de atmosfera. \\
+	Setor B — História \& Missões Apollo & 9. A primeira pegada na lua foi feita há 46 anos. & Falso & A primeira pegada na Lua foi feita em 1969. \\
+	Setor B — História \& Missões Apollo & 10. A NASA já pousou 12 naves tripuladas por astronautas na Lua. & Falso & A NASA já visitou a Lua 6 vezes com missões tripuladas, e 12 astronautas caminharam nela. \\
+	Setor A — Propriedades Físicas \& Órbita & 1. Se você pesa 686 N (70 kg) na Terra, pesaria aproximadamente 113,4 N (11,6 kg) na Lua. & Verdadeiro & — \\
+	Setor A — Propriedades Físicas \& Órbita & 2. Astronautas conseguem pular mais alto na Lua por causa da baixa gravidade. & Verdadeiro & — \\
+	Setor A — Propriedades Físicas \& Órbita & 3. As missões Apollo 11, 14 e 15 deixaram retrorrefletores na superfície da Lua, projetados para permitir que cientistas medissem a distância entre a Terra e a Lua com alta precisão. & Verdadeiro & — \\
+	Setor A — Propriedades Físicas \& Órbita & 4. A Lua tem oceanos congelados profundos escondidos sob sua crosta. & Falso & A Lua não tem oceanos líquidos. \\
+	Setor A — Propriedades Físicas \& Órbita & 5. A Lua tem uma ínfima quantidade de água líquida em sua superfície. & Falso & Não há água líquida na Lua. \\
+	Setor A — Propriedades Físicas \& Órbita & 6. A Lua se aproxima da Terra 3,8 cm por ano. & Falso & A Lua está se afastando da Terra 3,8 cm por ano. \\
+	Setor A — Propriedades Físicas \& Órbita & 7. A Lua não pode ser vista de dia. & Falso & A Lua pode ser vista durante o dia em algumas fases. \\
+	Setor A — Propriedades Físicas \& Órbita & 8. A órbita da Lua é perfeitamente circular. & Falso & A órbita da Lua é elíptica. \\
+	Setor A — Propriedades Físicas \& Órbita & 9. A Lua tem clima e estações como a Terra. & Falso & Não há clima na Lua, pois não há atmosfera. \\
+	Setor A — Propriedades Físicas \& Órbita & 10. A Lua é classificada como um planetoide. & Falso & Embora a Lua seja um objeto celeste significativo, sua órbita ao redor da Terra a distingue dos planetoides, que orbitam o Sol. \\
+	Setor G — Origem, Brilho \& Temperatura & 1. Atualmente, a Lua é o único satélite natural da Terra, formada há cerca de 4,5 bilhões de anos (provavelmente após um grande impacto). & Verdadeiro & — \\
+	Setor G — Origem, Brilho \& Temperatura & 2. Por sua proximidade com o planeta Terra, a Lua é o maior e mais brilhante objeto no céu noturno terrestre. & Verdadeiro & — \\
+	Setor G — Origem, Brilho \& Temperatura & 3. A temperatura na superfície da Lua pode atingir cerca de 127 ºC quando iluminada pelo Sol e - 173 ºC quando está sem iluminação. & Verdadeiro & — \\
+	Setor G — Origem, Brilho \& Temperatura & 4. Atualmente, depois de acontecimentos com a formação da Terra, a Lua não é o único satélite natural da Terra. & Falso & A Lua é o único satélite natural da Terra. \\
+	Setor G — Origem, Brilho \& Temperatura & 5. A Lua não é o mais brilhante objeto no céu noturno, e sim a estrela Sírius. & Falso & A Lua é o maior e mais brilhante objeto no céu noturno e não produz luz própria. \\
+	Setor G — Origem, Brilho \& Temperatura & 6. A distância média entre a Lua e a Terra é de 384.400 km, sendo 3 vezes maior que o diâmetro da Terra. & Falso & O diâmetro da Terra é que é cerca de 3,67 vezes maior que o da Lua (12.742 km vs 3.474 km). \\
+	Setor G — Origem, Brilho \& Temperatura & 7. A temperatura na superfície da Lua é a mesma que a da Terra por conta da atmosfera, sendo 35,7 ºC quando iluminado pelo sol e -12,2 ºC quando está sem iluminação. & Falso & A Lua não possui atmosfera significativa e as temperaturas variam drasticamente. \\
+	Setor G — Origem, Brilho \& Temperatura & 8. Durante a Lua Cheia, a magnitude aparente da Lua é de cerca de +10, indicando ser muito brilhante. & Falso & Durante a Lua Cheia, a magnitude aparente da Lua é de cerca de -12,7. \\
+	Setor G — Origem, Brilho \& Temperatura & 9. Os eclipses lunares ocorrem somente durante a Lua nova. & Falso & Eclipses lunares ocorrem durante a Lua cheia. \\
+	Setor G — Origem, Brilho \& Temperatura & 10. A Lua tem placas tectônicas como a Terra. & Falso & A Lua não tem atividade tectônica significativa. \\
+	Setor F — Movimentos \& Eclipses & 1. O eclipse lunar só acontece na fase Lua cheia e o eclipse solar só acontece na fase da Lua nova. & Verdadeiro & — \\
+	Setor F — Movimentos \& Eclipses & 2. Os eclipses ocorrem quando a Lua está próxima dos nodos de sua órbita, que são os pontos onde a órbita da Lua cruza o plano da eclíptica. & Verdadeiro & — \\
+	Setor F — Movimentos \& Eclipses & 3. O Apogeu é o ponto mais distante da órbita da Lua em relação à Terra. & Verdadeiro & — \\
+	Setor F — Movimentos \& Eclipses & 4. No eclipse solar, a Terra se posiciona entre o Sol e a Lua. & Falso & No eclipse lunar, a Terra se posiciona entre o Sol e a Lua, projetando sua sombra sobre a Lua. \\
+	Setor F — Movimentos \& Eclipses & 5. A Lua gira em torno do Sol numa órbita elíptica. & Falso & A Lua faz uma órbita conjunta com a Terra em torno do Sol, formando uma trajetória ondulada (tipo um laço espiralado), mas sempre com a Terra como centro da sua órbita local. \\
+	Setor F — Movimentos \& Eclipses & 6. A Lua tem gás oxigênio em pouca quantidade, que não escapa da sua rarefeita atmosfera & Falso & A Lua tem uma vasta reserva de oxigênio aprisionado em seu solo, quimicamente ligado nos óxidos do regolito. A gravidade da Lua é muito fraca para reter gases leves por muito tempo. \\
+	Setor F — Movimentos \& Eclipses & 7. A distância entre a Terra e a Lua possui valores fixos e inauterados, bem definidos. & Falso & A distância entre a Terra e a Lua varia constantemente dentro de um intervalo, aumentando a cada ano. \\
+	Setor F — Movimentos \& Eclipses & 8. O Perigeu é o ponto da órbita da Lua em que ela está mais distante da Terra. & Falso & O Perigeu é o ponto mais próximo, não o mais distante. \\
+	Setor F — Movimentos \& Eclipses & 9. Durante o Perigeu, a distância entre a Lua e a Terra é maior de 400.000 km. & Falso & A distância no Perigeu é de aproximadamente 356.000 km a 370.000 km. \\
+	Setor F — Movimentos \& Eclipses & 10. O ciclo de Saros é um período de aproximadamente 8 anos que permite prever a ocorrência de eclipses solares e lunares. & Falso & O ciclo de Saros é um período de aproximadamente 18 anos e 11 dias (ou 223 meses sinódicos) que permite prever a ocorrência de eclipses solares e lunares. \\
+	Setor E — Ciclo \& Fases da Lua & 1. Na lua nova, a face iluminada da Lua não está voltada para Terra, tornando-a praticamente invisível. & Verdadeiro & — \\
+	Setor E — Ciclo \& Fases da Lua & 2. Na Lua crescente, do ponto de vista da Terra apenas uma pequena fração lunar é iluminada. & Verdadeiro & — \\
+	Setor E — Ciclo \& Fases da Lua & 3. Durante a lua cheia, toda a face visível da lua está iluminada pelo Sol. & Verdadeiro & — \\
+	Setor E — Ciclo \& Fases da Lua & 4. Na lua nova, a face iluminada da Lua está voltada para a Terra, tornando-a totalmente visível. & Falso & Na Lua nova, a face iluminada está para o Sol, não para a Terra, tornando-a invisível. \\
+	Setor E — Ciclo \& Fases da Lua & 5. A Lua nova ocorre quando a Terra está entre a Lua e o Sol. & Falso & A Lua nova ocorre quando a Lua está entre a Terra e o Sol. \\
+	Setor E — Ciclo \& Fases da Lua & 6. A Lua Gibosa é uma fase que surge logo após a fase de Lua nova. & Falso & A Lua Gibosa é uma fase intermediária entre a Lua Crescente e a Lua Cheia, ou entre a Lua Cheia e a Lua Minguante. \\
+	Setor E — Ciclo \& Fases da Lua & 7. A Lua Gibosa crescente ocorre após a fase cheia. & Falso & A Lua Gibosa crescente ocorre antes da fase cheia. \\
+	Setor E — Ciclo \& Fases da Lua & 8. Durante a Lua Cheia, apenas metade da face visível da Lua está iluminada. & Falso & Durante a Lua cheia, toda a face visível está iluminada. \\
+	Setor E — Ciclo \& Fases da Lua & 9. No quarto minguante, a face visível da Lua está completamente escura. & Falso & No quarto minguante, metade da face visível da Lua está iluminada. \\
+	Setor E — Ciclo \& Fases da Lua & 10. A fase minguante é a primeira fase do ciclo lunar. & Falso & A fase minguante é a última fase visível antes da Lua nova. \\
+	Setor D — Estrutura, Composição \& Atmosfera & 1. A Lua tem uma fina atmosfera, sendo encontrado silício, magnésio, e quantidades ínfimas de gases como oxigênio e hidrogênio. & Verdadeiro & — \\
+	Setor D — Estrutura, Composição \& Atmosfera & 2. Na Lua existem áreas mais escuras chamadas de mares lunares (maria), que são grandes piscinas de lava que esfriaram há muito tempo. & Verdadeiro & — \\
+	Setor D — Estrutura, Composição \& Atmosfera & 3. Houve uma descoberta por sondas que, nos polos lunares, há a existência de água em sua forma sólida. & Verdadeiro & — \\
+	Setor D — Estrutura, Composição \& Atmosfera & 4. A libração lunar é o nome dado ao fato dela estar presa gravitacionalmente, sempre com o mesmo lado virado para Terra & Falso & A libração lunar é um “balanço” aparente da Lua, é como se a Lua “mexesse a cabeça” para os lados e para cima/baixo, revelando pedaços extras do que está além da borda visível. \\
+	Setor D — Estrutura, Composição \& Atmosfera & 5. A Lua era feita de lava no passado, mas hoje já esfriou completamente e, por isso, não está mais encolhendo. & Falso & A Lua ainda está perdendo calor e encolhendo. \\
+	Setor D — Estrutura, Composição \& Atmosfera & 6. Houve uma descoberta por astronaves que, nos polos lunares, há a existência de água em sua forma líquida e gasosa. & Falso & A água nos polos lunares foi encontrada em forma sólida (gelo). \\
+	Setor D — Estrutura, Composição \& Atmosfera & 7. A poeira lunar, ou regolito, é composta de partículas extremamente grossas, não causando desgastes em trajes espaciais e equipamentos. & Falso & A poeira lunar é composta de partículas finas e afiadas que causam desgaste. \\
+	Setor D — Estrutura, Composição \& Atmosfera & 8. A Lua emite sons captáveis por rádio na Terra. & Falso & Não há som na Lua por falta de ar. \\
+	Setor D — Estrutura, Composição \& Atmosfera & 9. A Lua tem montanhas mais altas que o Everest. & Falso & A Lua tem montanhas, mas não tão altas. \\
+	Setor D — Estrutura, Composição \& Atmosfera & 10. A superfície da Lua não sofre com tremores lunares. & Falso & Existem quatro tipos principais registrados de moonquakes (tremores lunares): profundos (causados por forças de maré), rasos (origem tectônica), por impactos de meteoritos e por expansão térmica/contração. \\
+	Bônus 1 & Considerando o diâmetro da Terra como 20 cm, qual a distância média entre a Terra e a Lua em metros? & Resposta discursiva & Correção é realizada pelo aplicador \\
+	Bônus 2 & Por que temos Lua Cheia e Lua Nova todos os meses, mas não ocorrem eclipses todos os meses? & Resposta discursiva & Correção é realizada pelo aplicador \\
+	Bônus 3 & Quais as posições relativas entre Terra, Lua e Sol para ocorrer: 1) Lua Cheia  2) Lua Nova ? & Resposta discursiva & Correção é realizada pelo aplicador \\
+	Bônus 4 & Tendo o Sol como referencial, desenhe as 4 fases da Lua ao redor da Terra. & Resposta gráfica & Correção é realizada pelo aplicador. \\
+	\bottomrule
+\end{longtblr}
+\clearpage
+\ifJogoDaLuaTwoColumns
+\twocolumn
+\fi
 
 \subsection{Discussão das Questões de Pesquisa}
 
@@ -481,16 +595,12 @@ Essas limitações delimitam o alcance dos resultados apresentados e demonstram 
 
 O Jogo da Lua foi desenvolvido como um recurso digital que pode ser compartilhado e consultado por outros interessados na utilização de tecnologias educacionais para o ensino de Física e Astronomia.
 
-Com o objetivo de permitir o acesso à implementação e facilitar a consulta aos materiais relacionados ao projeto, o código-fonte foi disponibilizado em um repositório público. Para preservar o anonimato durante o processo de avaliação por pares, também foi disponibilizada uma versão anonimizada do repositório.
+Com o objetivo de permitir o acesso à implementação e facilitar a consulta aos materiais relacionados ao projeto, o código-fonte foi disponibilizado em um repositório público.
 
-Na versão submetida para avaliação, o acesso ao código-fonte deverá ser realizado pelo seguinte endereço:
 
 \smallskip
 \noindent\textbf{Repositório anonimizado:} \url{https://anonymous.4open.science/r/Jogo-Da-Lua-DECB/}
 \smallskip
-
-Após a conclusão do processo de avaliação e a aceitação do artigo, poderá ser utilizado o endereço do repositório público original, que será informado na versão final do manuscrito.
-% RESTAURAR NA VERSÃO FINAL: endereço do repositório público original (constante em Revista_Resumo_v1.md). Omitido aqui porque o endereço contém o nome da organização e identificaria a autoria.
 
 A disponibilização do código-fonte permite consultar a estrutura da aplicação e os elementos que compõem suas funcionalidades, possibilitando que outros interessados conheçam sua implementação e considerem adaptações para diferentes contextos educacionais.
 
@@ -546,7 +656,7 @@ As listas nominais de presença e demais registros que contêm informações pes
 \end{materials}
 
 \begin{aiusagedeclaration}
-Ferramentas de inteligência artificial generativa foram utilizadas como apoio à organização, estruturação e revisão textual do manuscrito. A ferramenta ChatGPT, da OpenAI, foi empregada no auxílio à redação e à revisão de trechos do artigo, com base nas informações e nos registros fornecidos pelas pessoas autoras. Todas as informações, descrições técnicas e interpretações foram verificadas pelas pessoas autoras, que permanecem integralmente responsáveis pelo conteúdo da publicação.
+Ferramentas de inteligência artificial generativa foram utilizadas como apoio à organização, estruturação e revisão textual do manuscrito. Todas as informações, descrições técnicas e interpretações foram verificadas pelas pessoas autoras, que permanecem integralmente responsáveis pelo conteúdo da publicação.
 \end{aiusagedeclaration}
 
 % Informações adicionais (desejável): o modelo pede aqui a declaração de aprovação em Comitê de Ética em Pesquisa e de consentimento
