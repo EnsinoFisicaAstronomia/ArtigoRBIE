@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  9 DEC 2026 10:06
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.10.13)  9 DEC 2026 15:53
 entering extended mode
  \write18 enabled.
  %&-line parsing enabled.
@@ -1923,45 +1923,43 @@ File: img/figura2-verdadeiro-falso.png Graphic file (type bmp)
 <img/figura2-verdadeiro-falso.png>
 File: img/figura3-rodada-bonus.png Graphic file (type bmp)
 <img/figura3-rodada-bonus.png>
- [4] [5] [6
+ [4]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5]
+[6
 
 
 ] [7] [8] [9] [10]
-Underfull \hbox (badness 3000) in paragraph at lines 580--581
+Underfull \hbox (badness 3000) in paragraph at lines 581--582
 []\TU/TeXGyreTermes(0)/m/n/10 Outra limitação está relacionada à diversidade do
 
+ []
+
+
+Underfull \hbox (badness 1371) in paragraph at lines 607--608
+\TU/TeXGyreTermes(0)/m/n/10 disponibilizados publicamente, pois contêm informaç
+ões
+ []
+
+
+Underfull \hbox (badness 1102) in paragraph at lines 616--617
+[]\TU/TeXGyreTermes(0)/m/n/10 A implementação reúne questões de Verdadeiro ou
  []
 
 [11
 
 
 ]
-Underfull \hbox (badness 1371) in paragraph at lines 610--611
-\TU/TeXGyreTermes(0)/m/n/10 disponibilizados publicamente, pois contêm informaç
-ões
- []
-
-
-Underfull \hbox (badness 1102) in paragraph at lines 619--620
-[]\TU/TeXGyreTermes(0)/m/n/10 A implementação reúne questões de Verdadeiro ou
- []
-
-
-Underfull \hbox (badness 1226) in paragraph at lines 621--622
+Underfull \hbox (badness 1226) in paragraph at lines 618--619
 []\TU/TeXGyreTermes(0)/m/n/10 Em relação à primeira questão de pesquisa (QP1),
  []
 
-
-Underfull \vbox (badness 3557) has occurred while \output is active []
-
-
-Underfull \vbox (badness 3557) has occurred while \output is active []
-
- [12]
-(./main-pt.bbl) [13
-
-]
-runsystem(latexminted cleantemp  --timestamp 20261209100615 E2BAAFCEA3F4F53E53F
+(./main-pt.bbl) [12]
+runsystem(latexminted cleantemp  --timestamp 20261209155315 E2BAAFCEA3F4F53E53F
 3305DA2F3D182)...executed.
 
  (./main-pt.aux)
@@ -1973,10 +1971,10 @@ L3 programming layer <2026-09-09>
 Here is how much of TeX's memory you used:
  57851 strings out of 467696
  1380072 string characters out of 5420310
- 2142149 words of memory out of 5000000
+ 2142995 words of memory out of 5000000
  86275 multiletter control sequences out of 15000+600000
  656821 words of font info for 128 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 132i,16n,135p,1509b,4512s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 132i,16n,135p,1514b,4512s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main-pt.pdf (13 pages).
+Output written on main-pt.pdf (12 pages).
